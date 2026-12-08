@@ -1,6 +1,6 @@
 <div align="center">
 
-# MedCore — Hospital Management System (Java Swing)
+# MedCore · Hospital Management System (Java Swing)
 
 **A desktop hospital system in plain Java: three kinds of user, one login screen, appointments, prescriptions and invoices. Written to show what object-oriented design looks like once it leaves the slides.**
 
