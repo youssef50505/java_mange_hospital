@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build and run the tests
+        run: mvn -B -ntp verify
+
+      - name: Run the packaged jar without a display
+        run: java -jar target/medcore.jar --selftest
+
+      - name: Keep the jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: medcore-jar
+          path: target/medcore.jar
+          if-no-files-found: error
